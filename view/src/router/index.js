@@ -14,6 +14,14 @@ const routes = [
     component: () => import("../views/MenuView.vue"),
   },
   {
+    path: "/alarmclock",
+    component: () => import("../views/AlarmClockView.vue"),
+  },
+  {
+    path: "/visitor",
+    component: () => import("../views/VisitorView.vue"),
+  },
+  {
     path: "/automate",
     component: () => import("../views/AutomateView.vue"),
   },
