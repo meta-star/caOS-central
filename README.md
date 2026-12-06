@@ -1,53 +1,35 @@
 # caOS-central
 
-caOS 的 UI 系統，整合前端介面與後端服務。
+caOS 的 UI 系統，以 **Wails 3**（Go + WebView）打造的原生桌面應用。
 
-> 在一般 Linux 開發機與 Raspberry Pi 上都能執行的 caOS 操作介面。
+> 在 Linux（開發機與 Raspberry Pi）上執行的 caOS 操作介面。
 
-caOS-central 是 caOS 的使用者介面系統，由 Vue 3 + Vite 前端（`view/`）與 Node.js + Express 後端（`call/`）組成。後端可依需求啟用 HTTP API 服務、Unix Socket 守護行程與 node-gtk 瀏覽器視窗，前端則提供選單、首頁與自動化裝置配對／控制等頁面。
+caOS-central 是 caOS 的使用者介面系統，由 Go 後端（Wails 3 原生視窗 + 嵌入式資源）與 Vue 3 + Vite + TypeScript 前端（`view/`）組成。舊的 Node.js + node-gtk 架構（`call/`）已移除。
 
 ## Prerequisites
 
-caOS-central 需要 `Node.js >= 16`。
-
-開發環境建議使用 Debian Linux，生產環境則目標為 Raspberry Pi 3（Alpine Linux）。兩者皆需 node-gtk 的相關系統套件：
-
-- Debian: `libcairo2-dev`、`libgirepository1.0-dev`、`build-essential` 等。
-- Alpine Linux: `gtk+3.0-dev`、`webkit2gtk-dev`。
-
-可直接執行對應的 bootstrap 腳本完成環境初始化（見下方）。
+caOS-central 需要 `Go >= 1.26` 與 `Wails 3 CLI`（`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`），Linux 建置另需 `libgtk-4-dev` 與 `libwebkitgtk-6.0-dev`，以及 `Node.js >= 18` 供前端建置。
 
 ## Get Started
 
-初始化環境：
+安裝前端相依套件並填寫設定：
 
 ```bash
-# 開發環境（Debian Linux）
-sudo ./bootstrap.dev.sh
-
-# 生產環境（Raspberry Pi 3 + Alpine Linux）
-sudo ./bootstrap.rpi.sh
-```
-
-安裝相依套件：
-
-```sh
-cd view && npm install
-cd ../call && npm install
+cp .env.sample .env     # 填入 CAOS_API_KEY 等設定
+make frontend-install
 ```
 
 開發（熱重載）：
 
 ```sh
-make view-dev   # 前端開發伺服器
-make call-dev   # 後端開發伺服器
+make dev        # wails3 dev
 ```
 
 生產建置：
 
 ```sh
-make target     # 建置前端並併入 dist/
-cd dist && npm start
+make build      # wails3 build -> build/bin/caos-central
+make run
 ```
 
 ## System Architecture
@@ -55,62 +37,60 @@ cd dist && npm start
 主要專案結構：
 
 ```plaintext
-├── Makefile               (建置與開發指令)
-├── bootstrap.dev.sh       (開發環境初始化腳本，Debian)
-├── bootstrap.rpi.sh       (生產環境初始化腳本，Raspberry Pi + Alpine Linux)
-├── call                   (後端服務，Node.js + Express)
-│   ├── app.js             (進入點：載入 kernel 與啟用的模組)
+├── main.go                (Wails 3 進入點：embed view/dist、建立視窗)
+├── wails.json             (Wails 3 專案設定，frontend 目錄為 view/)
+├── go.mod                 (Go module)
+├── internal
+│   ├── config             (環境設定讀取，port 自舊 kernel/config)
+│   ├── kernel             (啟動器：依環境變數啟用 server / daemon)
+│   ├── api                (HTTP API handlers，port 自舊 server/api)
+│   ├── caos               (caOS cloud API client，port 自舊 client/caos)
+│   ├── daemon             (daemon unix socket client + HMAC，port 自舊 daemon/socket)
+│   └── app                (Wails綁定服務：前端直接呼叫的方法)
+├── view                   (前端，Vue 3 + Vite + TypeScript + Tailwind CSS 4)
 │   └── src
-│       ├── kernel         (核心初始化)
-│       ├── daemon         (Unix Socket 守護行程，可選)
-│       ├── server         (HTTP API 服務)
-│       └── browser        (node-gtk 瀏覽器視窗，可選)
-└── view                   (前端介面，Vue 3 + Vite + Tailwind CSS)
-    └── src
-        ├── views          (選單、首頁、自動化裝置等頁面)
-        ├── router         (前端路由)
-        └── store          (Pinia 狀態)
+│       ├── views          (首頁、選單、鬧鐘、家電控制等頁面)
+│       ├── router         (前端路由)
+│       └── store          (Pinia 狀態)
+└── README.md
 ```
 
-後端依環境變數啟用模組（`ENABLE_SERVER` / `ENABLE_DAEMON` / `ENABLE_BROWSER`），未啟用的模組不會載入。
+前端可透過 Wails 生成的 bindings 直接呼叫 `internal/app` 的方法（`GetState`、`GetWeather`、`ListDevices`、`PairDevice`、`GetDevice`、`SetDeviceState`、`DeleteDevice`），`ENABLE_SERVER=yes` 時另會啟動嵌入式 HTTP API（`/api/*`）供外部存取。
 
 ## Configuration
 
-後端從環境變數讀取設定，複製 `call/.env.sample` 為 `.env` 後修改。常用環境變數：
+從系統環境變數或 `.env` 讀取設定（見 `.env.sample`）。常用環境變數：
 
 - Base
   - `CAOS_API_KEY`: caOS API 金鑰（必填）。
-  - `SERVER_HOST` / `SERVER_PORT`: HTTP 服務監聽位址（預設 `localhost:8000`）。
-  - `CAOS_DEV`: 設為 `1` 時顯示開發模式警告。
+  - `CAOS_BASE_URL`: caOS cloud API base URL。
+  - `NODE_ENV` / `RUNTIME_ENV`: 環境描述。
 - 模組啟用
-  - `ENABLE_SERVER`: `yes` 啟用 HTTP API 服務。
-  - `ENABLE_DAEMON`: `yes` 啟用 Unix Socket 守護行程。
-  - `ENABLE_BROWSER`: `yes` 啟用 node-gtk 瀏覽器視窗。
+  - `ENABLE_SERVER`: `yes` 啟動嵌入式 HTTP API（`/api/*`）。
+  - `ENABLE_DAEMON`: `yes` 連線 daemon unix socket。
+- HTTP 伺服器
+  - `SERVER_HOST` / `SERVER_PORT`: 嵌入式 API 監聽位址（預設 `localhost:8000`）。
 - 守護行程（daemon）
-  - `DAEMON_UNIX_SOCKET_PATH`: Unix Socket 路徑。
-  - `DAEMON_UNIX_SOCKET_SECRET`: Unix Socket 存取密鑰。
-- 開發代理
-  - `VIEW_DEV_URL`: 前端開發伺服器位址（開發模式代理用，如 `http://localhost:5173`）。
+  - `DAEMON_UNIX_SOCKET_PATH` / `DAEMON_UNIX_SOCKET_SECRET`: unix socket 路徑與 HMAC 密鑰。
 
 ## Development Environment
 
 熱重載開發：
 
 ```sh
-make view-dev   # 前端（Vite dev server）
-make call-dev   # 後端（nodemon）
+make dev
 ```
 
 ## Production Environment
 
-建置並啟動服務：
+建置並執行：
 
 ```sh
-make target
-cd dist && npm start
+make build
+./build/bin/caos-central
 ```
 
-## License
+## 授權
 
 caOS-central 以 [MIT License](LICENSE) 授權。
 

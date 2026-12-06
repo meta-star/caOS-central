@@ -1,15 +1,21 @@
-TARGET_DIRECTORY := $(shell pwd)
+WAILS := $(shell command -v wails3 || echo "$(HOME)/go/bin/wails3")
 
-target: clean
-	cp -r $(TARGET_DIRECTORY)/call $(TARGET_DIRECTORY)/dist
-	cd $(TARGET_DIRECTORY)/view && npm install && npm run build
-	cd $(TARGET_DIRECTORY)/dist && mv ../view/dist ./web && npm install
+.PHONY: dev build frontend-install frontend-build run clean
 
-view-dev:
-	cd $(TARGET_DIRECTORY)/view && npm install && CAOS_DEV=1 npm run dev
+dev: ## Run Wails in dev mode (hot reload)
+	$(WAILS) dev
 
-call-dev:
-	cd $(TARGET_DIRECTORY)/call && npm install && CAOS_DEV=1 npm run dev
+build: ## Build the production binary into build/bin
+	$(WAILS) build
 
-clean:
-	rm -rf $(TARGET_DIRECTORY)/dist
+frontend-install: ## Install frontend dependencies
+	cd view && npm install
+
+frontend-build: ## Build the frontend (view/dist)
+	cd view && npm run build
+
+run: build ## Build and run the binary
+	./build/bin/caos-central
+
+clean: ## Remove build output
+	rm -rf build view/dist

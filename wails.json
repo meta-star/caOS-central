@@ -1,0 +1,24 @@
+{
+  "$schema": "https://wails.io/schemas/config.v3.json",
+  "project": {
+    "name": "caOS-central",
+    "version": "1.0.0",
+    "description": "The UI System for caOS",
+    "company": "Star Inc.",
+    "copyright": "(c) 2023 Star Inc.",
+    "product_name": "caOS-central",
+    "binary_name": "caos-central",
+    "identifier": "xyz.starinc.caos-central",
+    "supported_platforms": ["linux"]
+  },
+  "frontend": {
+    "directory": "view",
+    "install": "npm install",
+    "build": "npm run build",
+    "dev": "npm run dev",
+    "output": "dist"
+  },
+  "build": {
+    "output": "build/bin"
+  }
+}
