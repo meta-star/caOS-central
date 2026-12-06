@@ -12,13 +12,13 @@
     "supported_platforms": ["linux"]
   },
   "frontend": {
-    "directory": "view",
+    "directory": "frontend",
     "install": "npm install",
     "build": "npm run build",
     "dev": "npm run dev",
     "output": "dist"
   },
   "build": {
-    "output": "build/bin"
+    "output": "bin"
   }
 }

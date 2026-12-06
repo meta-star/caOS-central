@@ -16,7 +16,7 @@ import (
 // Wails uses Go's `embed` package to embed the frontend build output
 // (view/dist, produced by `npm run build` in view/) into the binary.
 //
-//go:embed all:view/dist
+//go:embed all:frontend/dist
 var assets embed.FS
 
 func main() {

@@ -4,7 +4,7 @@ caOS 的 UI 系統，以 **Wails 3**（Go + WebView）打造的原生桌面應�
 
 > 在 Linux（開發機與 Raspberry Pi）上執行的 caOS 操作介面。
 
-caOS-central 是 caOS 的使用者介面系統，由 Go 後端（Wails 3 原生視窗 + 嵌入式資源）與 Vue 3 + Vite + TypeScript 前端（`view/`）組成。舊的 Node.js + node-gtk 架構（`call/`）已移除。
+caOS-central 是 caOS 的使用者介面系統，由 Go 後端（Wails 3 原生視窗 + 嵌入式資源）與 Vue 3 + Vite + TypeScript 前端（`frontend/`）組成。舊的 Node.js + node-gtk 架構（`call/`）已移除。
 
 ## Prerequisites
 
@@ -28,7 +28,7 @@ make dev        # wails3 dev
 生產建置：
 
 ```sh
-make build      # wails3 build -> build/bin/caos-central
+make build      # wails3 build -> bin/caos-central
 make run
 ```
 
@@ -37,8 +37,8 @@ make run
 主要專案結構：
 
 ```plaintext
-├── main.go                (Wails 3 進入點：embed view/dist、建立視窗)
-├── wails.json             (Wails 3 專案設定，frontend 目錄為 view/)
+├── main.go                (Wails 3 進入點：embed frontend/dist、建立視窗)
+├── wails.json             (Wails 3 專案設定，frontend 目錄為 frontend/)
 ├── go.mod                 (Go module)
 ├── internal
 │   ├── config             (環境設定讀取，port 自舊 kernel/config)
@@ -87,7 +87,7 @@ make dev
 
 ```sh
 make build
-./build/bin/caos-central
+./bin/caos-central
 ```
 
 ## 授權

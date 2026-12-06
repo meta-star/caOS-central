@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=caos-central
+Exec=caos-central
+Icon=caos-central
+Categories=Development;
+Terminal=false
+Keywords=wails
+Version=1.0
+StartupNotify=false
