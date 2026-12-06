@@ -53,7 +53,7 @@ const menuItems = [
     {
         name: "我的鬧鐘",
         icon: ClockIcon,
-        method: () => null
+        method: () => router.push("/alarmclock")
     },
     {
         name: "家電控制",
