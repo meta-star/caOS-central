@@ -46,10 +46,10 @@ const routes = [
 const router = createRouter({
   history: createWebHashHistory(),
   scrollBehavior: (to, _, savedPosition) => {
-    if (to.hash) return { selector: to.hash };
+    if (to.hash) return { el: to.hash };
     if (savedPosition) return savedPosition;
 
-    return { x: 0, y: 0 };
+    return { left: 0, top: 0 };
   },
   routes,
 });

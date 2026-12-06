@@ -2,7 +2,7 @@ import {defineStore} from "pinia";
 import {ref} from "vue";
 
 export const useFlashStore = defineStore("flash", () => {
-  const data = ref(null);
+  const data = ref<any>(null);
 
   const getData = () => {
     const {value: dataValue} = data;
@@ -10,7 +10,7 @@ export const useFlashStore = defineStore("flash", () => {
     return dataValue;
   };
 
-  const setData = (value) => {
+  const setData = (value: any) => {
     data.value = value;
   };
 

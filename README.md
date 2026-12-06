@@ -1,14 +1,14 @@
-# caos_interface.machine
+# caOS-central
 
 caOS 的 UI 系統，整合前端介面與後端服務。
 
-> 又稱 index.linux —— 在一般 Linux 開發機與 Raspberry Pi 上都能執行的 caOS 操作介面。
+> 在一般 Linux 開發機與 Raspberry Pi 上都能執行的 caOS 操作介面。
 
-caos_interface.machine 是 caOS 的使用者介面系統，由 Vue 3 + Vite 前端（`view/`）與 Node.js + Express 後端（`call/`）組成。後端可依需求啟用 HTTP API 服務、Unix Socket 守護行程與 node-gtk 瀏覽器視窗，前端則提供選單、首頁與自動化裝置配對／控制等頁面。
+caOS-central 是 caOS 的使用者介面系統，由 Vue 3 + Vite 前端（`view/`）與 Node.js + Express 後端（`call/`）組成。後端可依需求啟用 HTTP API 服務、Unix Socket 守護行程與 node-gtk 瀏覽器視窗，前端則提供選單、首頁與自動化裝置配對／控制等頁面。
 
 ## Prerequisites
 
-caos_interface.machine 需要 `Node.js >= 16`。
+caOS-central 需要 `Node.js >= 16`。
 
 開發環境建議使用 Debian Linux，生產環境則目標為 Raspberry Pi 3（Alpine Linux）。兩者皆需 node-gtk 的相關系統套件：
 
@@ -112,6 +112,6 @@ cd dist && npm start
 
 ## License
 
-caos_interface.machine 以 [MIT License](LICENSE) 授權。
+caOS-central 以 [MIT License](LICENSE) 授權。
 
 > (c) 2023 [Star Inc.](https://starinc.xyz)

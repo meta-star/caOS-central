@@ -25,7 +25,7 @@ require('./src/kernel')(ctx);
 
 // Show status message
 console.info(
-    "index.linux - The UI System for caOS",
+    "caOS-central - The UI System for caOS",
     "\n====",
     `\nStarted at: ${ctx.now()}`,
     `\nProcess ID: ${process.pid}`,

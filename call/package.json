@@ -1,5 +1,5 @@
 {
-    "name": "index.linux",
+    "name": "caos-central",
     "version": "1.0.0",
     "description": "The UI System for caOS",
     "main": "app.js",
@@ -9,12 +9,12 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/startw-caos/index.linux.git"
+        "url": "git+https://github.com/meta-star/caOS-central.git"
     },
     "author": "Star Inc.",
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/startw-caos/index.linux/issues"
+        "url": "https://github.com/meta-star/caOS-central/issues"
     },
     "homepage": "https://caos.startw.cf",
     "dependencies": {
