@@ -1,5 +1,5 @@
 // Package kernel boots the caOS-central runtime modules
-// (ported from call/src/kernel).
+//.
 package kernel
 
 import (

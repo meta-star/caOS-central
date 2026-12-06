@@ -1,5 +1,5 @@
 // Package api implements the caOS-central HTTP API routes
-// (ported from call/src/server/api.js) using only the standard library.
+// using only the standard library.
 package api
 
 import (

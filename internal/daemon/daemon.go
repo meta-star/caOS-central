@@ -1,5 +1,5 @@
 // Package daemon is a HMAC-authenticated client for the local caOS daemon
-// unix socket (ported from call/src/daemon/socket.js).
+// unix socket.
 package daemon
 
 import (

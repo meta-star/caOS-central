@@ -1,5 +1,5 @@
 // Package config loads caOS-central configuration from environment
-// variables or a .env file (ported from call/src/kernel + call/src/config).
+// variables or a .env file.
 package config
 
 import (
