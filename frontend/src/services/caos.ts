@@ -9,11 +9,12 @@ export interface DeviceData {
 }
 
 export async function getState(): Promise<Record<string, any>> {
-  return App.GetState();
+  return (await App.GetState()) ?? {};
 }
 
 export async function getWeather(): Promise<{ online: unknown; offline: { humidity: number; temperature: number } }> {
-  return App.GetWeather() as unknown as Promise<{ online: unknown; offline: { humidity: number; temperature: number } }>;
+  const w = await App.GetWeather();
+  return (w ?? {}) as { online: unknown; offline: { humidity: number; temperature: number } };
 }
 
 export async function listDevices(): Promise<DeviceData[]> {
