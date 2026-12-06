@@ -36,16 +36,12 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import ky from "ky";
+import { getDevice, setDeviceState, type DeviceData } from "../services/caos";
 
 const router = useRouter();
 const route = useRoute();
 
-const deviceId = route.params.id;
-interface DeviceData {
-  features?: string;
-  state?: { message?: string };
-}
+const deviceId = String(route.params.id);
 const deviceData = ref<DeviceData>({});
 
 onMounted(() => {
@@ -64,28 +60,20 @@ function onClickPowerOff() {
   modifyItem(false)
 }
 
-function freshDevice() {
-  ky
-    .get(`/automate/device/${deviceId}`)
-    .json<DeviceData>()
-    .then((data) => {
-      deviceData.value = data;
-    })
-    .catch((e: unknown) => {
-      console.error(e);
-    });
+async function freshDevice() {
+  try {
+    deviceData.value = await getDevice(deviceId);
+  } catch (e) {
+    console.error(e);
+  }
 }
 
-function modifyItem(state: boolean) {
-  ky
-    .put(`/automate/device/${deviceId}`, {
-      json: { state },
-    })
-    .then(() => {
-      freshDevice();
-    })
-    .catch((e: unknown) => {
-      console.error(e);
-    });
+async function modifyItem(state: boolean) {
+  try {
+    await setDeviceState(deviceId, state);
+    await freshDevice();
+  } catch (e) {
+    console.error(e);
+  }
 }
 </script>

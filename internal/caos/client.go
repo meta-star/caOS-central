@@ -1,5 +1,5 @@
 // Package caos is a minimal client for the caOS cloud API
-//.
+// .
 package caos
 
 import (
