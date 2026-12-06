@@ -2,14 +2,16 @@
     <canvas ref="canvas" width="750" height="750" style="background-color: #ffffff"></canvas>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from "vue";
 
-const canvas = ref(null);
-let timer = null;
+const canvas = ref<HTMLCanvasElement | null>(null);
+let timer: ReturnType<typeof setInterval> | null = null;
 
 onMounted(() => {
+    if (!canvas.value) return;
     const ctx = canvas.value.getContext("2d");
+    if (!ctx) return;
     let radius = canvas.value.height / 2;
     ctx.translate(radius, radius);
     radius = radius * 0.9;
@@ -48,7 +50,7 @@ onMounted(() => {
         }
     };
 
-    const drawHand = (pos, length, width) => {
+    const drawHand = (pos: number, length: number, width: number) => {
         ctx.beginPath();
         ctx.lineWidth = width;
         ctx.lineCap = "round";
@@ -83,6 +85,6 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-    clearInterval(timer);
+    if (timer !== null) clearInterval(timer);
 });
 </script>

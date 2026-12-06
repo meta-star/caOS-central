@@ -12,22 +12,10 @@
     </div>
 </template>
 
-<script setup>
-import { defineProps } from 'vue';
-
-const props = defineProps({
-    name: {
-        type: String,
-        required: true
-    },
-    description: {
-        type: String,
-        required: false,
-        default: () => ""
-    },
-    method: {
-        type: Function,
-        required: true
-    }
-});
+<script setup lang="ts">
+const props = defineProps<{
+    name: string;
+    description?: string;
+    method: () => void;
+}>();
 </script>

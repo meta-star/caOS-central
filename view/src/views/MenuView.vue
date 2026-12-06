@@ -23,7 +23,8 @@
     </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import { ref } from "vue";
 import { useRouter } from "vue-router";
 
 import {
@@ -39,34 +40,42 @@ import MenuItem from '../components/MenuItem.vue';
 
 const router = useRouter();
 
-const menuItems = [
+const datetime = ref(new Date().toLocaleString());
+
+const menuItems: { name: string; description: string; icon: any; method: () => void }[] = [
     {
         name: "返回",
+        description: "",
         icon: ArrowUturnLeftIcon,
         method: () => router.back()
     },
     {
         name: "Lena 設定",
+        description: "",
         icon: ChatBubbleLeftEllipsisIcon,
         method: () => null
     },
     {
         name: "我的鬧鐘",
+        description: "",
         icon: ClockIcon,
         method: () => router.push("/alarmclock")
     },
     {
         name: "家電控制",
+        description: "",
         icon: BoltIcon,
         method: () => router.push("/automate")
     },
     {
         name: "系統設定",
+        description: "",
         icon: Cog6ToothIcon,
         method: () => null
     },
     {
         name: "關於系統",
+        description: "",
         icon: InformationCircleIcon,
         method: () => router.push('/about')
     }

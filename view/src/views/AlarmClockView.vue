@@ -15,7 +15,7 @@
     </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useRouter } from "vue-router";
 import Clock from "../components/Clock.vue";
 import AlarmList from "../components/AlarmList.vue";

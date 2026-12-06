@@ -22,7 +22,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed, onBeforeUnmount } from "vue";
 import { useRouter } from "vue-router";
 
@@ -38,7 +38,7 @@ const router = useRouter();
 const titleClock = computed(() => currentClock.value.toString());
 
 const isClockWorking = ref(true);
-const currentClock = ref(null);
+const currentClock = ref<Date>(new Date());
 (async function clockUpdater() {
   while (isClockWorking.value) {
     currentClock.value = new Date();
@@ -49,14 +49,16 @@ onBeforeUnmount(() => {
   isClockWorking.value = false;
 });
 
-const menuItems = [
+const menuItems: { name: string; description: string; icon: any; method: () => void }[] = [
   {
     name: "返回",
+    description: "",
     icon: ArrowUturnLeftIcon,
     method: () => router.back(),
   },
   {
     name: "配對新裝置",
+    description: "",
     icon: PlusCircleIcon,
     method: () => router.push("/automate/pair"),
   },

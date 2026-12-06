@@ -60,7 +60,7 @@
     </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed, onBeforeUnmount } from "vue";
 import { useRouter } from "vue-router";
 
@@ -94,7 +94,7 @@ const localeWeatherOfflineTemperature = ref(0);
 const localeWeatherOfflineHumidity = ref(0);
 
 const isClockWorking = ref(true);
-const currentClock = ref(null);
+const currentClock = ref<Date>(new Date());
 (async function clockUpdater() {
     while (isClockWorking.value) {
         currentClock.value = new Date();
@@ -113,17 +113,17 @@ function onClickOpenLena() {
     router.push("/lena");
 }
 
-function timeToClockString(hours, minutes, seconds) {
+function timeToClockString(hours: number, minutes: number, seconds: number) {
     const ampm = hours >= 12 ? "下午" : "上午";
-    hours = hours % 12;
-    hours = hours ? hours : 12; // the hour '0' should be '12'
-    hours = hours < 10 ? "0" + hours : hours;
-    minutes = minutes < 10 ? "0" + minutes : minutes;
-    seconds = seconds < 10 ? "0" + seconds : seconds;
-    return `${ampm} ${hours}:${minutes}:${seconds}`;
+    let h = hours % 12;
+    h = h ? h : 12; // the hour '0' should be '12'
+    const hh = h < 10 ? "0" + h : String(h);
+    const mm = minutes < 10 ? "0" + minutes : String(minutes);
+    const ss = seconds < 10 ? "0" + seconds : String(seconds);
+    return `${ampm} ${hh}:${mm}:${ss}`;
 }
 
-function dateToClockString(year, month, date, day) {
+function dateToClockString(year: number, month: number, date: number, day: number) {
     return `西元${year}年${month + 1}月${date}日 ${WEEKDAYS[day]}`;
 }
 </script>

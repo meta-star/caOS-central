@@ -15,7 +15,7 @@
                 {{ deviceData.features }}
               </p>
               <p class="my-3 text-sm leading-5 text-gray-500">
-                Status: {{ deviceData.state.message }}
+                Status: {{ deviceData.state?.message }}
               </p>
               <button class="my-3 bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded"
                 @click="onClickPowerOn">
@@ -33,15 +33,20 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
+import ky from "ky";
 
 const router = useRouter();
 const route = useRoute();
 
 const deviceId = route.params.id;
-const deviceData = ref({});
+interface DeviceData {
+  features?: string;
+  state?: { message?: string };
+}
+const deviceData = ref<DeviceData>({});
 
 onMounted(() => {
   freshDevice();
@@ -60,26 +65,26 @@ function onClickPowerOff() {
 }
 
 function freshDevice() {
-  axios
+  ky
     .get(`/automate/device/${deviceId}`)
-    .then((x) => {
-      deviceData.value = x.data;
+    .json<DeviceData>()
+    .then((data) => {
+      deviceData.value = data;
     })
-    .catch((e) => {
+    .catch((e: unknown) => {
       console.error(e);
     });
 }
 
-function modifyItem(state) {
-  axios
+function modifyItem(state: boolean) {
+  ky
     .put(`/automate/device/${deviceId}`, {
-      state,
+      json: { state },
     })
-    .then((x) => {
-      console.log(x);
-      this.fresh();
+    .then(() => {
+      freshDevice();
     })
-    .catch((e) => {
+    .catch((e: unknown) => {
       console.error(e);
     });
 }

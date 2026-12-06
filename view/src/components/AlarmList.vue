@@ -34,7 +34,7 @@
     </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from "vue";
 import { TrashIcon } from "@heroicons/vue/24/outline";
 import TimePick from "./TimePick.vue";
@@ -44,10 +44,10 @@ const items = ref([
 ]);
 const taskItem = ref("");
 const isError = ref(false);
-const addtask = ref(null);
-const task = ref(null);
+const addtask = ref<HTMLInputElement | null>(null);
+const task = ref<HTMLInputElement[]>([]);
 
-function itemExist(value) {
+function itemExist(value: string) {
     return items.value.some((item) => item.title === value);
 }
 
@@ -65,16 +65,16 @@ function addItem() {
     taskItem.value = "";
 }
 
-function removeItem(index) {
+function removeItem(index: number) {
     items.value.splice(index, 1);
     addtask.value?.focus();
 }
 
-function enableEdit(index) {
+function enableEdit(index: number) {
     items.value[index].edit = true;
 }
 
-function disableEdit(index) {
+function disableEdit(index: number) {
     items.value[index].edit = false;
 }
 </script>
